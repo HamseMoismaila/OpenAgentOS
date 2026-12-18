@@ -1,0 +1,15 @@
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+System/00_CONTEXT/IDENTITY_AND_GOALS.md
+Eval-Harness/evaluation/latest_trajectories.json

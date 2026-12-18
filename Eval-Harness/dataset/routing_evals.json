@@ -1,0 +1,30 @@
+[
+  {
+    "id": "mem-semantic-mcp",
+    "query": "Model Context Protocol MCP",
+    "memory_type": "semantic",
+    "expected_path_substring": "Model_Context_Protocol_MCP.md",
+    "max_tokens": 1500
+  },
+  {
+    "id": "mem-semantic-adr",
+    "query": "OpenAgentOS architecture guardrails",
+    "memory_type": "semantic",
+    "expected_path_substring": "ADR_001_OpenAgentOS_Architecture.md",
+    "max_tokens": 1500
+  },
+  {
+    "id": "mem-procedural-vault",
+    "query": "Obsidian vault WikiLinks",
+    "memory_type": "procedural",
+    "expected_path_substring": "vault-manager",
+    "max_tokens": 1500
+  },
+  {
+    "id": "mem-episodic-reflection",
+    "query": "PreToolUse guardrail reflection",
+    "memory_type": "episodic",
+    "expected_path_substring": "agent_reflections.md",
+    "max_tokens": 1500
+  }
+]

@@ -1,0 +1,22 @@
+﻿{
+  "name": "afk-test-loop",
+  "description": "Plan-and-Execute workflow with a strict test-gated verification step before marking coding tasks complete.",
+  "args": {
+    "type": "object",
+    "properties": {
+      "goal": {
+        "type": "string",
+        "description": "Concrete coding or refactoring objective."
+      },
+      "target_path": {
+        "type": "string",
+        "description": "Target directory or file scope."
+      },
+      "test_command": {
+        "type": "string",
+        "description": "Deterministic test or eval command that must exit 0 before completion (e.g., pytest, .\\make.ps1 eval-agents)."
+      }
+    },
+    "required": ["goal", "target_path", "test_command"]
+  }
+}

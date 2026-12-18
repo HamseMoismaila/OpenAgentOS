@@ -1,0 +1,17 @@
+﻿{
+  "name": "vault-gardener",
+  "description": "Scans Brain via brain_memory_mcp.py to triage 01_INBOX captures, suggest [[WikiLinks]] for orphan permanent notes, and flag stale or contradicting notes.",
+  "args": {
+    "type": "object",
+    "properties": {
+      "stale_days": {
+        "type": "integer",
+        "description": "Minimum age in days to flag a semantic or episodic note as stale (default: 90)."
+      },
+      "focus_area": {
+        "type": "string",
+        "description": "Optional vault subfolder or topic to prioritize during gardening."
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+﻿{
+  "name": "engineering-review-fanout",
+  "description": "Runs 3 independent specialist code reviewers in parallel (Correctness/Bugs, Security/Auth/Rules, and Data/Performance) over a target directory or git diff, then merges ranked findings.",
+  "args": {
+    "type": "object",
+    "properties": {
+      "target_path": {
+        "type": "string",
+        "description": "Relative directory or file path to audit (defaults to current workspace)."
+      },
+      "focus_notes": {
+        "type": "string",
+        "description": "Optional context about the stack (e.g., 'PySpark + BigQuery pipeline' or 'Next.js + Firestore')."
+      }
+    }
+  }
+}

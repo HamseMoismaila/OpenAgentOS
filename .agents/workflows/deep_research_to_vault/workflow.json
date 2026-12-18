@@ -1,0 +1,18 @@
+﻿{
+  "name": "deep-research-to-vault",
+  "description": "Fans out 3 parallel Flash research agents across theory, engineering tradeoffs, and real-world/regional context, audits factual integrity, and synthesizes Obsidian [[WikiLinks]] vault candidates.",
+  "args": {
+    "type": "object",
+    "properties": {
+      "topic": {
+        "type": "string",
+        "description": "The technical, academic, startup, or domain topic to research deeply."
+      },
+      "target_category": {
+        "type": "string",
+        "description": "Optional knowledge-vault category name under Brain/02_AREAS/knowledge-vault/."
+      }
+    },
+    "required": ["topic"]
+  }
+}
