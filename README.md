@@ -211,6 +211,25 @@ OpenAgentOS/
 
 ---
 
+## Ecosystem & Related Projects
+
+If you are exploring Personal AI OS architectures, Obsidian-MCP memory layers, and agent trajectory evaluations, check out these related open-source repositories:
+
+| Project | Focus |
+|---|---|
+| [`danielmiessler/LifeOS`](https://github.com/danielmiessler/LifeOS) & [`Fabric`](https://github.com/danielmiessler/Fabric) | Personal AI Infrastructure (`TELOS` identity/goals + modular prompt patterns) |
+| [`jrcruciani/obsidian-memory-for-ai`](https://github.com/jrcruciani/obsidian-memory-for-ai) | "Knowledge Factory" Obsidian vault with zero-dependency stdio MCP & BM25/FTS5 |
+| [`eugeniughelbur/obsidian-second-brain`](https://github.com/eugeniughelbur/obsidian-second-brain) | Multi-agent Markdown second brain for Claude Code, Cursor, and Codex |
+| [`ArtemXTech/personal-os-skills`](https://github.com/ArtemXTech/personal-os-skills) | Modular Claude Code skills for Obsidian life management |
+| [`AgriciDaniel/claude-obsidian`](https://github.com/AgriciDaniel/claude-obsidian) | Self-organizing Obsidian second brain with automated `[[WikiLinks]]` & MOCs |
+| [`C-Bjorn/MegaMem`](https://github.com/C-Bjorn/MegaMem) & [`getzep/graphiti`](https://github.com/getzep/graphiti) | Temporal knowledge-graph memory over Obsidian vaults via MCP |
+| [`oomkapwn/enquire-mcp`](https://github.com/oomkapwn/enquire-mcp) | Freshness-aware Obsidian MCP server with staleness tracking |
+| [`harbor-framework/harbor`](https://github.com/harbor-framework/harbor) & [`atif`](https://github.com/harbor-framework/atif) | Containerized agent benchmarking & ATIF trajectory interchange format |
+| [`letta-ai/letta-evals`](https://github.com/letta-ai/letta-evals) | CI/CD evaluation gates for stateful, memory-equipped agents |
+| [`mem0ai/mem0`](https://github.com/mem0ai/mem0) | Hybrid vector/graph memory middleware for AI applications |
+
+---
+
 ## License
 
 MIT License — see [LICENSE](LICENSE).
