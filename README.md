@@ -6,6 +6,7 @@
 
 It combines **Fabric-style composable Markdown patterns**, **progressive-disclosure agent skills**, a **zero-dependency Obsidian Memory MCP server**, **`PreToolUse` tool-boundary guardrails**, and **ATIF-lite trajectory evaluations**—all in pure Python stdlib.
 
+[![CI](https://github.com/HamseMoismaila/OpenAgentOS/actions/workflows/ci.yml/badge.svg)](https://github.com/HamseMoismaila/OpenAgentOS/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#zero-dependency-design)
 [![MCP Compatible](https://img.shields.io/badge/MCP-stdio%20JSON--RPC%202.0-purple.svg)](#4-memory-mcp-server-internals)
@@ -104,11 +105,12 @@ make health
 | Flag | Example | What It Does |
 |---|---|---|
 | `-l`, `--list-patterns` | `python openagentos.py -l` | Lists all available patterns in `patterns/`. |
-| `-p`, `--pattern <name>` | `cat note.md \| python openagentos.py -p extract_wisdom` | Reads stdin, wraps it with `patterns/<name>/system.md`, and prints the composed prompt. |
-| `-q`, `--query <text>` | `python openagentos.py -q "MCP" --tier semantic` | Queries `Brain/` + `System/` + `.agents/` using BM25 + `[[WikiLink]]` centrality. |
+| `-p`, `--pattern <name>` | `cat note.md \| python openagentos.py -p extract_wisdom --run --save` | Composes `patterns/<name>/system.md` with stdin; `--run` executes via Ollama/Gemini/OpenAI/Anthropic and `--save` writes to `Brain/01_INBOX/`. |
+| `-q`, `--query <text>` | `python openagentos.py -q "MCP" --tier semantic --embeddings` | Queries `Brain/` + `System/` + `.agents/` using BM25 + `[[WikiLink]]` centrality (plus optional local Ollama embeddings). |
 | `--tier` | `--tier semantic \| episodic \| procedural \| all` | Scopes `--query` to a specific memory tier. |
 | `--health` | `python openagentos.py --health` | Lists `01_INBOX/` pending files, orphan permanent notes, and stale notes. |
 | `--eval` | `python openagentos.py --eval` | Runs `Eval-Harness/evaluation/run_evals.py`. |
+| `--benchmark` | `python openagentos.py --benchmark --dry-run` | Runs live or dry-run counterfactual poisoning-resistance benchmark (`run_llm_benchmark.py`). |
 | `--distill` | `python openagentos.py --distill` | Runs `System/scripts/distill_reflections.py`. |
 
 ### Chaining Example (Unix / PowerShell)

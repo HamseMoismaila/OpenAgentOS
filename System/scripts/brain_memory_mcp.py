@@ -67,6 +67,13 @@ def extract_title(path: Path, text: str) -> str:
     return path.stem
 
 
+def _cosine_sim(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    na = math.sqrt(sum(x * x for x in a))
+    nb = math.sqrt(sum(y * y for y in b))
+    return dot / (na * nb) if na > 0 and nb > 0 else 0.0
+
+
 class BrainIndex:
     """In-memory graph + lexical index over OpenAgentOS memory tiers."""
 
@@ -120,10 +127,18 @@ class BrainIndex:
                     if target_path != rel_path:
                         self.backlinks[target_path].add(rel_path)
 
-    def query(self, query_text: str, memory_type: str = "all", top_k: int = 5) -> list[dict[str, Any]]:
+    def query(self, query_text: str, memory_type: str = "all", top_k: int = 5, use_embeddings: bool = False) -> list[dict[str, Any]]:
         q_tokens = tokenize(query_text)
         if not q_tokens:
             return []
+
+        q_vec = None
+        if use_embeddings:
+            try:
+                import llm_client
+                q_vec = llm_client.ollama_embed(query_text)
+            except Exception:
+                q_vec = None
 
         n_docs = max(len(self.docs), 1)
         results: list[tuple[float, dict[str, Any]]] = []
@@ -139,6 +154,19 @@ class BrainIndex:
                     idf = math.log(1.0 + (n_docs - self.df[tok] + 0.5) / (self.df[tok] + 0.5))
                     tf_norm = (tf[tok] * 2.2) / (tf[tok] + 1.2 * (0.25 + 0.75 * (doc["length"] / 300.0)))
                     score += idf * tf_norm
+
+            if score <= 0.0 and q_vec is None:
+                continue
+
+            if q_vec is not None:
+                try:
+                    import llm_client
+                    doc_vec = llm_client.ollama_embed(f"{doc['title']}\n{doc['text'][:1500]}")
+                    if doc_vec is not None:
+                        sim = max(0.0, _cosine_sim(q_vec, doc_vec))
+                        score += sim * 4.0
+                except Exception:
+                    pass
 
             if score <= 0.0:
                 continue
@@ -383,6 +411,7 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--note", default="", help="Note name/path for --cli graph or read")
     parser.add_argument("--stale-days", type=int, default=90)
+    parser.add_argument("--embeddings", action="store_true", help="Blend local Ollama embeddings with BM25.")
     args = parser.parse_args()
 
     if not args.cli:
@@ -391,7 +420,7 @@ def main() -> None:
 
     index = BrainIndex()
     if args.cli == "query":
-        out = index.query(args.q, memory_type=args.tier, top_k=args.top_k)
+        out = index.query(args.q, memory_type=args.tier, top_k=args.top_k, use_embeddings=args.embeddings)
     elif args.cli == "graph":
         out = index.note_graph(args.note)
     elif args.cli == "health":

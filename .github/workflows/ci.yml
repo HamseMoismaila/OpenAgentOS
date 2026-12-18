@@ -1,0 +1,34 @@
+name: OpenAgentOS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Brain Vault & Token Budgets
+        run: python3 System/scripts/validate_vault.py
+
+      - name: Run Trajectory & Guardrail Evals
+        run: python3 Eval-Harness/evaluation/run_evals.py
+
+      - name: Run Counterfactual Benchmark Dry-Run
+        run: python3 Eval-Harness/evaluation/run_llm_benchmark.py --dry-run --limit 5
+
+      - name: Verify CLI Patterns, Health & Distillation
+        run: |
+          python3 openagentos.py --list-patterns
+          python3 openagentos.py --health
+          python3 openagentos.py --distill
