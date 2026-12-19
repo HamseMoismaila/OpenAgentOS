@@ -16,6 +16,35 @@ It combines **Fabric-style composable Markdown patterns**, **progressive-disclos
 
 ---
 
+## 60-Second Terminal Preview
+
+```text
+$ python openagentos.py --list-patterns
+create_adr
+distill_atomic_note
+extract_wisdom
+review_architecture
+summarize_research
+
+$ python openagentos.py --eval
+============================================================
+        Eval-Harness TRAJECTORY EVAL REPORT
+============================================================
+[PASS] (memory_routing  ) mem-semantic-mcp
+[PASS] (memory_routing  ) mem-semantic-adr
+[PASS] (memory_routing  ) mem-procedural-vault
+[PASS] (memory_routing  ) mem-episodic-reflection
+[PASS] (vault_guardrails) guard-valid-wikilink
+[PASS] (vault_guardrails) guard-block-relative-md
+[PASS] (vault_guardrails) guard-block-onedrive-char
+[PASS] (vault_guardrails) guard-block-kanban
+[PASS] (counterfactual  ) cf-verifier-and-dataset
+------------------------------------------------------------
+Summary: 9/9 evals passed.
+```
+
+---
+
 ## Table of Contents
 
 - [Why OpenAgentOS?](#why-openagentos)
