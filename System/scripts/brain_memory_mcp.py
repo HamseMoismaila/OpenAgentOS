@@ -304,6 +304,12 @@ MCP_TOOLS = [
             },
             "required": ["query"],
         },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
     },
     {
         "name": "get_note_graph",
@@ -315,6 +321,12 @@ MCP_TOOLS = [
             },
             "required": ["note_name"],
         },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
     },
     {
         "name": "list_vault_health",
@@ -324,6 +336,12 @@ MCP_TOOLS = [
             "properties": {
                 "stale_days": {"type": "integer", "default": 90, "minimum": 1},
             },
+        },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
         },
     },
     {
@@ -336,6 +354,12 @@ MCP_TOOLS = [
                 "max_chars": {"type": "integer", "default": 4000, "minimum": 200, "maximum": 20000},
             },
             "required": ["relative_path"],
+        },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
         },
     },
 ]

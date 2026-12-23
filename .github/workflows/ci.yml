@@ -21,6 +21,9 @@ jobs:
       - name: Validate Brain Vault & Token Budgets
         run: python3 System/scripts/validate_vault.py
 
+      - name: Run MCP Unit Tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Run Trajectory & Guardrail Evals
         run: python3 Eval-Harness/evaluation/run_evals.py
 
