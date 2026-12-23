@@ -11,6 +11,7 @@ It combines **Fabric-style composable Markdown patterns**, **progressive-disclos
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)](#zero-dependency-design)
 [![MCP Compatible](https://img.shields.io/badge/MCP-stdio%20JSON--RPC%202.0-purple.svg)](#4-memory-mcp-server-internals)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/hamsemoismaila-openagentos-sxjhcu?v=e8e629e452f01bfc786ae138697c64d8)](https://m8ven.ai/mcp/hamsemoismaila-openagentos-sxjhcu?s=readme)
 
 </div>
 
